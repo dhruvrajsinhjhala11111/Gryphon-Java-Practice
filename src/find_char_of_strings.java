@@ -1,6 +1,6 @@
 import java.util.Scanner;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
+import java.util.LinkedHashSet;
+import java.util.Set;
 
 public class find_char_of_strings
 {
@@ -8,25 +8,29 @@ public class find_char_of_strings
     {
         Scanner sc = new Scanner(System.in);
 
-        System.out.print("Enter the string: ");
-        String text = sc.nextLine();
-        System.out.print("Enter the word to find: ");
-        String search = sc.nextLine();
+        System.out.print("Enter the first string: ");
+        String first = sc.nextLine();
+        System.out.print("Enter the second string: ");
+        String second = sc.nextLine();
 
-        if (search.isEmpty())
+        Set<String> secondWords = new LinkedHashSet<>();
+        for (String word : second.split("[^\\p{L}\\p{N}_]+"))
         {
-            System.out.println("Please enter a word to find.");
+            if (!word.isEmpty())
+                secondWords.add(word);
         }
+
+        Set<String> commonWords = new LinkedHashSet<>();
+        for (String word : first.split("[^\\p{L}\\p{N}_]+"))
+        {
+            if (!word.isEmpty() && secondWords.contains(word))
+                commonWords.add(word);
+        }
+
+        if (commonWords.isEmpty())
+            System.out.println("No common words found.");
         else
-        {
-            Pattern wordPattern = Pattern.compile(
-                    "(?<![\\p{L}\\p{N}_])" + Pattern.quote(search) + "(?![\\p{L}\\p{N}_])");
-            Matcher matcher = wordPattern.matcher(text);
-            if (!matcher.find())
-                System.out.println("Word not found.");
-            else
-                System.out.println("Word found at position: " + (matcher.start() + 1));
-        }
+            System.out.println("Common word(s): " + String.join(", ", commonWords));
 
         sc.close();
     }
