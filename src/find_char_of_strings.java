@@ -8,20 +8,20 @@ public class find_char_of_strings
 
         System.out.print("Enter the first string: ");
         String text = sc.nextLine();
-        System.out.print("Enter the string to find: ");
+        System.out.print("Enter the second string: ");
         String search = sc.nextLine();
 
         if (search.isEmpty())
         {
-            System.out.println("Please enter a string to find.");
+            System.out.println("The second string cannot be empty.");
         }
         else
         {
             int position = text.indexOf(search);
             if (position == -1)
-                System.out.println("String not found.");
+                System.out.println("Second string not found in the first string.");
             else
-                System.out.println("String found at position: " + (position + 1));
+                System.out.println("Second string found at position: " + (position + 1));
         }
 
         sc.close();
