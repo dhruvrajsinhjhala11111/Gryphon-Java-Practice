@@ -8,26 +8,35 @@ public class rotate_string_using_array
 
         System.out.print("Enter a string: ");
         String str = sc.nextLine();
-
-        System.out.print("Enter rotation count: ");
-        int positions = sc.nextInt();
-
         char[] characters = str.toCharArray();
-        if (characters.length == 0)
+
+        while (characters.length > 0)
         {
-            sc.close();
-            return;
+            System.out.print("Enter right rotation count (-1 to exit): ");
+            int positions = sc.nextInt();
+
+            if (positions == -1)
+            {
+                break;
+            }
+
+            positions %= characters.length;
+            if (positions < 0)
+            {
+                positions += characters.length;
+            }
+
+            char[] rotated = new char[characters.length];
+            for (int i = 0; i < characters.length; i++)
+            {
+                rotated[(i + positions) % characters.length] = characters[i];
+            }
+
+            str = new String(rotated);
+            characters = str.toCharArray();
+            System.out.println("Rotated string: " + str);
         }
 
-        positions %= characters.length;
-        char[] rotated = new char[characters.length];
-
-        for (int i = 0; i < characters.length; i++)
-        {
-            rotated[(i + positions) % characters.length] = characters[i];
-        }
-
-        System.out.print("Rotated string: " + new String(rotated));
         sc.close();
     }
 }
