@@ -17,7 +17,7 @@ public class find_char_of_strings
 
             char[] text = input.toCharArray();
             System.out.println("Total length: " + text.length);
-            System.out.print("Enter a character to find: ");
+            System.out.print("Enter a word to find: ");
             String search = sc.nextLine();
             if (search.equalsIgnoreCase("exit"))
             {
@@ -30,18 +30,26 @@ public class find_char_of_strings
                 continue;
             }
 
-            char target = search.charAt(0);
-            boolean found = false;
-            for (int i = 0; i < text.length; i++)
+            char[] word = search.toCharArray();
+            int position = -1;
+            for (int i = 0; i <= text.length - word.length; i++)
             {
-                if (text[i] == target)
+                int j = 0;
+                while (j < word.length && text[i + j] == word[j])
                 {
-                    System.out.println("Position: " + (i + 1));
-                    found = true;
+                    j++;
+                }
+                if (j == word.length)
+                {
+                    position = i + 1;
+                    break;
                 }
             }
 
-            if (!found) System.out.println("Character not found.");
+            if (position == -1)
+                System.out.println("Word not found.");
+            else
+                System.out.println("Word found at position: " + position);
         }
 
         sc.close();
