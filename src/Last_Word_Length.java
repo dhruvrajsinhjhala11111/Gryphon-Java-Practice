@@ -1,4 +1,7 @@
-package PACKAGE_NAME;
+public class Last_Word_Length
+{
+    public static void main(String[] args)
+    {
 
-public class Last_Word_Length {
+    }
 }
