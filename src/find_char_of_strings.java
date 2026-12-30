@@ -16,6 +16,7 @@ public class find_char_of_strings
             }
 
             char[] text = input.toCharArray();
+            System.out.println("Total length: " + text.length);
             System.out.print("Enter a character to find: ");
             String search = sc.nextLine();
             if (search.equalsIgnoreCase("exit"))
