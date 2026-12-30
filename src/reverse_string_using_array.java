@@ -1,4 +1,4 @@
-import java.util.Scanner;
+import java.util.*;
 
 public class reverse_string_using_array
 {
