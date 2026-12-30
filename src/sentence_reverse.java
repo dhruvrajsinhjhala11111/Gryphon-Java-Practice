@@ -14,23 +14,22 @@ public class sentence_reverse
 
     public static String reverseSentence(String sentence)
     {
-        if (sentence == null)
-        {
+        if (sentence == null) {
             return "";
         }
 
-        String[] words = sentence.trim().split("\\s+");
-        if (sentence.trim().isEmpty())
-        {
-            return "";
+        char[] characters = sentence.toCharArray();
+        int left = 0;
+        int right = characters.length - 1;
+
+        while (left < right) {
+            char temp = characters[left];
+            characters[left] = characters[right];
+            characters[right] = temp;
+            left++;
+            right--;
         }
 
-        String[] reversed = new String[words.length];
-        for (int i = 0; i < words.length; i++)
-        {
-            reversed[i] = words[words.length - 1 - i];
-        }
-
-        return String.join(" ", reversed);
+        return new String(characters);
     }
 }
