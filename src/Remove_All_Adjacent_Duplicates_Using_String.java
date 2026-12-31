@@ -2,7 +2,7 @@ import java.util.*;
 
 public class Remove_All_Adjacent_Duplicates_Using_String
 {
-    public static void main(String[] args)
+    public static void main(String[] args) throws Exception
     {
         Scanner sc = new Scanner(System.in);
         System.out.println("Enter String 1: ");
@@ -11,18 +11,10 @@ public class Remove_All_Adjacent_Duplicates_Using_String
         String s2 = sc.nextLine();
         sc.close();
 
-        System.out.println("String 1 after removing adjacent duplicates: "
-                + removeAdjacentDuplicates(s1));
-        System.out.println("String 2 after removing adjacent duplicates: "
-                + removeAdjacentDuplicates(s2));
-    }
-
-    private static String removeAdjacentDuplicates(String input)
-    {
         StringBuilder result = new StringBuilder();
-        for (int i = 0; i < input.length(); i++)
+        for (int i = 0; i < s1.length(); i++)
         {
-            char current = input.charAt(i);
+            char current = s1.charAt(i);
             int last = result.length() - 1;
             if (last >= 0 && result.charAt(last) == current)
             {
@@ -33,6 +25,22 @@ public class Remove_All_Adjacent_Duplicates_Using_String
                 result.append(current);
             }
         }
-        return result.toString();
+        System.out.println("String 1 after removing adjacent duplicates: " + result);
+
+        result.setLength(0);
+        for (int i = 0; i < s2.length(); i++)
+        {
+            char current = s2.charAt(i);
+            int last = result.length() - 1;
+            if (last >= 0 && result.charAt(last) == current)
+            {
+                result.deleteCharAt(last);
+            }
+            else
+            {
+                result.append(current);
+            }
+        }
+        System.out.println("String 2 after removing adjacent duplicates: " + result);
     }
 }
