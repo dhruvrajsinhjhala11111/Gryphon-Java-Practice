@@ -6,7 +6,7 @@ public class Remove_All_Adjacent_Duplicates_Using_String
         Scanner sc = new Scanner(System.in);
         while (sc.hasNextLine())
         {
-            System.out.print("Enter a string (type exit to quit): ");
+            System.out.println("Enter a string (type exit to quit): ");
             String input = sc.nextLine();
             if (input.equalsIgnoreCase("exit"))
             {
@@ -36,6 +36,6 @@ public class Remove_All_Adjacent_Duplicates_Using_String
             System.out.println();
         }
         sc.close();
-        System.out.print("Program ended.");
+        System.out.println("Program ended.");
     }
 }
