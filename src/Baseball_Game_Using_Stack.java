@@ -1,13 +1,13 @@
+import java.util.ArrayDeque;
+import java.util.Deque;
 import java.util.Scanner;
 
 public class Baseball_Game_Using_Stack
 {
-    private static final int[] stack = new int[100];
-    private static int top = -1;
-
     public static void main(String[] args) throws NumberFormatException
     {
         Scanner scanner = new Scanner(System.in);
+        Deque<Integer> scores = new ArrayDeque<>();
         System.out.println("Enter scores, +, D, C, or exit:");
 
         while (scanner.hasNext())
@@ -20,44 +20,43 @@ public class Baseball_Game_Using_Stack
             }
             else if (input.equals("+"))
             {
-                if (top >= 1)
-                    push(stack[top] + stack[top - 1]);
+                if (scores.size() >= 2)
+                {
+                    int lastScore = scores.pop();
+                    int previousScore = scores.peek();
+                    scores.push(lastScore);
+                    scores.push(lastScore + previousScore);
+                }
                 else
+                {
                     System.out.println("+ needs two scores.");
+                }
             }
             else if (input.equalsIgnoreCase("D"))
             {
-                if (top >= 0)
-                    push(stack[top] * 2);
+                if (!scores.isEmpty())
+                    scores.push(scores.peek() * 2);
                 else
                     System.out.println("D needs one score.");
             }
             else if (input.equalsIgnoreCase("C"))
             {
-                if (top >= 0)
-                    top--;
+                if (!scores.isEmpty())
+                    scores.pop();
                 else
                     System.out.println("C needs one score.");
             }
             else
             {
-                push(Integer.parseInt(input));
+                scores.push(Integer.parseInt(input));
             }
         }
 
         int total = 0;
-        for (int i = 0; i <= top; i++)
-            total += stack[i];
+        for (int score : scores)
+            total += score;
 
         System.out.println("Final score: " + total);
         scanner.close();
-    }
-
-    private static void push(int score)
-    {
-        if (top < stack.length - 1)
-            stack[++top] = score;
-        else
-            System.out.println("Stack is full.");
     }
 }
