@@ -8,14 +8,19 @@ public class Baseball_Game_Using_Stack
     {
         Scanner scanner = new Scanner(System.in);
         Deque<Integer> scores = new ArrayDeque<>();
-        System.out.println("Enter scores, +, D, C, or exit:");
         boolean playing = true;
 
-        while (scanner.hasNext() && playing)
+        while (playing)
         {
+            System.out.print("Enter a score, +, D, C, or exit: ");
+            if (!scanner.hasNext())
+                break;
+
             if (scanner.hasNextInt())
             {
-                scores.push(scanner.nextInt());
+                int score = scanner.nextInt();
+                scores.push(score);
+                System.out.println("Added score: " + score);
                 continue;
             }
 
@@ -33,6 +38,7 @@ public class Baseball_Game_Using_Stack
                         int previousScore = scores.peek();
                         scores.push(lastScore);
                         scores.push(lastScore + previousScore);
+                        System.out.println("Added the sum of the last two scores.");
                     }
                     else
                     {
@@ -41,13 +47,19 @@ public class Baseball_Game_Using_Stack
                     break;
                 case "D":
                     if (!scores.isEmpty())
+                    {
                         scores.push(scores.peek() * 2);
+                        System.out.println("Added double the last score.");
+                    }
                     else
                         System.out.println("D needs one score.");
                     break;
                 case "C":
                     if (!scores.isEmpty())
+                    {
+                        System.out.println("Removed score: " + scores.peek());
                         scores.pop();
+                    }
                     else
                         System.out.println("C needs one score.");
                     break;
