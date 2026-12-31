@@ -22,12 +22,12 @@ public class unique_element_from_array
         }
         sc.close();
 
-        for (int i = 0; i < arr.length; i++)
+        for (int value : arr)
         {
             int count = 0;
-            for (int j = 0; j < arr.length; j++)
+            for (int other : arr)
             {
-                if (arr[i] == arr[j])
+                if (value == other)
                 {
                     count++;
                 }
@@ -35,7 +35,7 @@ public class unique_element_from_array
 
             if (count == 1)
             {
-                System.out.println("Unique element in the array: " + arr[i]);
+                System.out.println("Unique element in the array: " + value);
                 return;
             }
         }
