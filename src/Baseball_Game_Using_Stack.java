@@ -12,7 +12,7 @@ public class Baseball_Game_Using_Stack
 
         while (playing)
         {
-            System.out.print("Enter a score, +, D, C, or exit: ");
+            System.out.print("Enter a score, +, D, C, R (result), or exit: ");
             if (!scanner.hasNext())
                 break;
 
@@ -63,17 +63,25 @@ public class Baseball_Game_Using_Stack
                     else
                         System.out.println("C needs one score.");
                     break;
+                case "R":
+                case "RESULT":
+                    System.out.println("Current result: " + getTotal(scores));
+                    break;
                 default:
-                    System.out.println("Invalid input. Enter a score, +, D, C, or exit.");
+                    System.out.println("Invalid input. Enter a score, +, D, C, R, or exit.");
                     break;
             }
         }
 
+        System.out.println("Final score: " + getTotal(scores));
+        scanner.close();
+    }
+
+    private static int getTotal(Deque<Integer> scores)
+    {
         int total = 0;
         for (int score : scores)
             total += score;
-
-        System.out.println("Final score: " + total);
-        scanner.close();
+        return total;
     }
 }
