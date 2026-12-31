@@ -1,12 +1,16 @@
 import java.util.*;
+
 public class Remove_All_Adjacent_Duplicates_Using_String
 {
     public static void main(String[] args) throws Exception
     {
         Scanner sc = new Scanner(System.in);
-        while (sc.hasNextLine())
+
+        while (true)
         {
-            System.out.println("Enter a string (type exit to quit): ");
+            System.out.print("Enter a string (type exit to quit): ");
+            if (!sc.hasNextLine()) break; 
+
             String input = sc.nextLine();
             if (input.equalsIgnoreCase("exit"))
             {
@@ -35,6 +39,7 @@ public class Remove_All_Adjacent_Duplicates_Using_String
             }
             System.out.println();
         }
+
         sc.close();
         System.out.println("Program ended.");
     }
