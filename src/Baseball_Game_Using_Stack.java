@@ -1,7 +1,7 @@
 import java.util.Scanner;
 import java.util.Stack;
 
-public class Football_Game_Using_Stack
+public class Baseball_Game_Using_Stack
 {
     public static void main(String[] args)
     {
