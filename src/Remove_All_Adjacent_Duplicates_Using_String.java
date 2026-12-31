@@ -13,21 +13,27 @@ public class Remove_All_Adjacent_Duplicates_Using_String
                 break;
             }
 
-            StringBuilder result = new StringBuilder();
+            char[] stack = new char[input.length()];
+            int top = -1;
             for (int i = 0; i < input.length(); i++)
             {
                 char current = input.charAt(i);
-                int last = result.length() - 1;
-                if (last >= 0 && result.charAt(last) == current)
+                if (top >= 0 && stack[top] == current)
                 {
-                    result.deleteCharAt(last);
+                    top--;
                 }
                 else
                 {
-                    result.append(current);
+                    stack[++top] = current;
                 }
             }
-            System.out.println("After removing adjacent duplicates: " + result);
+
+            System.out.print("After removing adjacent duplicates: ");
+            for (int i = 0; i <= top; i++)
+            {
+                System.out.print(stack[i]);
+            }
+            System.out.println();
         }
         sc.close();
         System.out.print("Program ended.");
