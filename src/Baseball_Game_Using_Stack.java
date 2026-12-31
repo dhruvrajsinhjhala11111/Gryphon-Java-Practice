@@ -13,6 +13,12 @@ public class Baseball_Game_Using_Stack
 
         while (scanner.hasNext() && playing)
         {
+            if (scanner.hasNextInt())
+            {
+                scores.push(scanner.nextInt());
+                continue;
+            }
+
             String input = scanner.next();
 
             switch (input.toUpperCase())
@@ -46,7 +52,7 @@ public class Baseball_Game_Using_Stack
                         System.out.println("C needs one score.");
                     break;
                 default:
-                    scores.push(Integer.parseInt(input));
+                    System.out.println("Invalid input. Enter a score, +, D, C, or exit.");
                     break;
             }
         }
