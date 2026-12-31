@@ -1,5 +1,4 @@
-import java.util.Scanner;
-
+import java.util.*;
 public class Remove_All_Adjacent_Duplicates_Using_String
 {
     public static void main(String[] args) throws Exception
@@ -31,6 +30,6 @@ public class Remove_All_Adjacent_Duplicates_Using_String
             System.out.println("After removing adjacent duplicates: " + result);
         }
         sc.close();
-        System.out.println("Program ended.");
+        System.out.print("Program ended.");
     }
 }
