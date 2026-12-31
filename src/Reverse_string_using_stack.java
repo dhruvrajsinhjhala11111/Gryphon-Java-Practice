@@ -5,6 +5,7 @@ public class Reverse_string_using_stack
     public static void main(String[] args) throws EmptyStackException, IllegalStateException
     {
         Scanner sc = new Scanner(System.in);
+        while()
         System.out.print("Enter a string: ");
         String input = sc.nextLine();
         sc.close();
