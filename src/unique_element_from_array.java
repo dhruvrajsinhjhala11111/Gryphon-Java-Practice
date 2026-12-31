@@ -7,20 +7,22 @@ public class unique_element_from_array
     public static void main(String[] args)
     {
         Scanner sc = new Scanner(System.in);
-        System.out.println("Enter the number of elements in the array: ");
+        System.out.print("How many elements should the array contain? ");
         int n = sc.nextInt();
         if (n <= 0)
         {
-            System.out.print("The array must contain at least one element.");
+            System.out.println("The array must contain at least one element.");
             sc.close();
             return;
         }
 
+        int[] arr = new int[n];
         Map<Integer, Integer> counts = new HashMap<>();
         for (int i = 0; i < n; i++)
         {
-            int value = sc.nextInt();
-            counts.put(value, counts.getOrDefault(value, 0) + 1);
+            System.out.print("Enter element " + (i + 1) + ": ");
+            arr[i] = sc.nextInt();
+            counts.put(arr[i], counts.getOrDefault(arr[i], 0) + 1);
         }
         sc.close();
 
@@ -31,7 +33,7 @@ public class unique_element_from_array
             {
                 if (unique != null)
                 {
-                    System.out.print("More than one unique element was found.");
+                    System.out.println("More than one unique element was found.");
                     return;
                 }
                 unique = entry.getKey();
@@ -40,11 +42,11 @@ public class unique_element_from_array
 
         if (unique == null)
         {
-            System.out.print("No unique element was found.");
+            System.out.println("No unique element was found.");
         }
         else
         {
-            System.out.print("Unique element in the array: " + unique);
+            System.out.println("Unique element in the array: " + unique);
         }
     }
 }
