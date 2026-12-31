@@ -1,5 +1,3 @@
-import java.util.HashMap;
-import java.util.Map;
 import java.util.Scanner;
 
 public class unique_element_from_array
@@ -17,36 +15,31 @@ public class unique_element_from_array
         }
 
         int[] arr = new int[n];
-        Map<Integer, Integer> counts = new HashMap<>();
         for (int i = 0; i < n; i++)
         {
             System.out.print("Enter element " + (i + 1) + ": ");
             arr[i] = sc.nextInt();
-            counts.put(arr[i], counts.getOrDefault(arr[i], 0) + 1);
         }
         sc.close();
 
-        Integer unique = null;
-        for (Map.Entry<Integer, Integer> entry : counts.entrySet())
+        for (int i = 0; i < arr.length; i++)
         {
-            if (entry.getValue() == 1)
+            int count = 0;
+            for (int j = 0; j < arr.length; j++)
             {
-                if (unique != null)
+                if (arr[i] == arr[j])
                 {
-                    System.out.println("More than one unique element was found.");
-                    return;
+                    count++;
                 }
-                unique = entry.getKey();
+            }
+
+            if (count == 1)
+            {
+                System.out.println("Unique element in the array: " + arr[i]);
+                return;
             }
         }
 
-        if (unique == null)
-        {
-            System.out.println("No unique element was found.");
-        }
-        else
-        {
-            System.out.println("Unique element in the array: " + unique);
-        }
+        System.out.println("No unique element was found.");
     }
 }
