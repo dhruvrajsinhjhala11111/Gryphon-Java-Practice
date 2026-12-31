@@ -1,4 +1,4 @@
-import java.util.Scanner;
+import java.util.*;
 
 public class Remove_All_Adjacent_Duplicates_Using_String
 {
