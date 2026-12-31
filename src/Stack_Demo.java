@@ -1,40 +1,42 @@
-import java.util.Stack;
 import java.util.Scanner;
 
 public class Stack_Demo
 {
+    private static final int CAPACITY = 100;
+    private static final int[] stack = new int[CAPACITY];
+    private static int top = -1;
+
     public static void main(String[] args)
     {
-        Stack<Integer> stack = new Stack<>();
         Scanner sc = new Scanner(System.in);
         int choice;
 
         do
         {
-            System.out.print("\n1. Push");
-            System.out.print("2. Pop");
-            System.out.print("3. Peek");
-            System.out.print("4. Display stack");
-            System.out.print("5. Exit");
+            System.out.println("\n1. Push");
+            System.out.println("2. Pop");
+            System.out.println("3. Peek");
+            System.out.println("4. Display stack");
+            System.out.println("5. Exit");
             System.out.print("Enter your choice: ");
             choice = sc.nextInt();
 
             switch (choice)
             {
                 case 1:
-                    push(stack, sc);
+                    push(sc);
                     break;
                 case 2:
-                    pop(stack);
+                    pop();
                     break;
                 case 3:
-                    peek(stack);
+                    peek();
                     break;
                 case 4:
-                    display(stack);
+                    display();
                     break;
                 case 5:
-                    System.out.print("Exiting.");
+                    System.out.println("Exiting.");
                     break;
                 default:
                     System.out.println("Invalid choice. Please try again.");
@@ -45,38 +47,55 @@ public class Stack_Demo
         sc.close();
     }
 
-    private static void push(Stack<Integer> stack, Scanner sc)
+    private static void push(Scanner sc)
     {
+        if (top == CAPACITY - 1)
+        {
+            System.out.println("Stack overflow; cannot push another element.");
+            return;
+        }
+
         System.out.print("Enter a value to push: ");
         int value = sc.nextInt();
-        stack.push(value);
-        System.out.print(value + " pushed onto the stack.");
+        stack[++top] = value;
+        System.out.println(value + " pushed onto the stack.");
     }
 
-    private static void pop(Stack<Integer> stack)
+    private static void pop()
     {
-        if (stack.isEmpty())
+        if (top == -1)
         {
-            System.out.print("Stack is underflow; nothing to pop.");
+            System.out.println("Stack underflow; nothing to pop.");
             return;
         }
 
-        System.out.print("Popped element: " + stack.pop());
+        System.out.println("Popped element: " + stack[top--]);
     }
 
-    private static void peek(Stack<Integer> stack)
+    private static void peek()
     {
-        if (stack.isEmpty())
+        if (top == -1)
         {
-            System.out.print("Stack is underflow; nothing to peek.");
+            System.out.println("Stack is empty; nothing to peek.");
             return;
         }
 
-        System.out.print("Top element: " + stack.peek());
+        System.out.println("Top element: " + stack[top]);
     }
 
-    private static void display(Stack<Integer> stack)
+    private static void display()
     {
-        System.out.println("Stack: " + stack);
+        if (top == -1)
+        {
+            System.out.println("Stack is empty.");
+            return;
+        }
+
+        System.out.print("Stack (top to bottom): ");
+        for (int i = top; i >= 0; i--)
+        {
+            System.out.print(stack[i] + " ");
+        }
+        System.out.println();
     }
 }
