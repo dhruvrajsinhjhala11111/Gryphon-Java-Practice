@@ -1,4 +1,6 @@
-import java.util.*;
+import java.util.ArrayDeque;
+import java.util.Deque;
+import java.util.Scanner;
 
 public class Baseball_Game_Using_Stack
 {
@@ -7,46 +9,45 @@ public class Baseball_Game_Using_Stack
         Scanner scanner = new Scanner(System.in);
         Deque<Integer> scores = new ArrayDeque<>();
         System.out.println("Enter scores, +, D, C, or exit:");
+        boolean playing = true;
 
-        while (scanner.hasNext())
+        while (scanner.hasNext() && playing)
         {
             String input = scanner.next();
 
-            if (input.equalsIgnoreCase("exit"))
+            switch (input.toUpperCase())
             {
-                break;
-            }
-            else if (input.equals("+"))
-            {
-                if (scores.size() >= 2)
-                {
-                    int lastScore = scores.pop();
-                    int previousScore = scores.peek();
-                    scores.push(lastScore);
-                    scores.push(lastScore + previousScore);
-                }
-                else
-                {
-                    System.out.println("+ needs two scores.");
-                }
-            }
-            else if (input.equalsIgnoreCase("D"))
-            {
-                if (!scores.isEmpty())
-                    scores.push(scores.peek() * 2);
-                else
-                    System.out.println("D needs one score.");
-            }
-            else if (input.equalsIgnoreCase("C"))
-            {
-                if (!scores.isEmpty())
-                    scores.pop();
-                else
-                    System.out.println("C needs one score.");
-            }
-            else
-            {
-                scores.push(Integer.parseInt(input));
+                case "EXIT":
+                    playing = false;
+                    break;
+                case "+":
+                    if (scores.size() >= 2)
+                    {
+                        int lastScore = scores.pop();
+                        int previousScore = scores.peek();
+                        scores.push(lastScore);
+                        scores.push(lastScore + previousScore);
+                    }
+                    else
+                    {
+                        System.out.println("+ needs two scores.");
+                    }
+                    break;
+                case "D":
+                    if (!scores.isEmpty())
+                        scores.push(scores.peek() * 2);
+                    else
+                        System.out.println("D needs one score.");
+                    break;
+                case "C":
+                    if (!scores.isEmpty())
+                        scores.pop();
+                    else
+                        System.out.println("C needs one score.");
+                    break;
+                default:
+                    scores.push(Integer.parseInt(input));
+                    break;
             }
         }
 
