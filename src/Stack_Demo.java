@@ -1,3 +1,4 @@
+import java.util.EmptyStackException;
 import java.util.Scanner;
 
 public class Stack_Demo
@@ -6,7 +7,7 @@ public class Stack_Demo
     private static final int[] stack = new int[CAPACITY];
     private static int top = -1;
 
-    public static void main(String[] args)
+    public static void main(String[] args) throws StackOverflowError, EmptyStackException
     {
         Scanner sc = new Scanner(System.in);
         int choice;
