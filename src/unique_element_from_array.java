@@ -7,7 +7,7 @@ public class unique_element_from_array
     public static void main(String[] args)
     {
         Scanner sc = new Scanner(System.in);
-        System.out.print("How many elements should the array contain? ");
+        System.out.print("Enter the number of elements in the array: ");
         int n = sc.nextInt();
         if (n <= 0)
         {
