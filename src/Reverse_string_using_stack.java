@@ -1,8 +1,8 @@
-import java.util.Scanner;
+import java.util.*;
 
 public class Reverse_string_using_stack
 {
-    public static void main(String[] args)
+    public static void main(String[] args) 
     {
         Scanner sc = new Scanner(System.in);
         System.out.print("Enter a string: ");
