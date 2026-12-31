@@ -6,7 +6,7 @@ public class Baseball_Game_Using_Stack
     private static final int[] stack = new int[CAPACITY];
     private static int top = -1;
 
-    public static void main(String[] args)
+    public static void main(String[] args) throws NumberFormatException
     {
         Scanner scanner = new Scanner(System.in);
         System.out.println("Enter a score, +, D, C, or exit:");
@@ -54,14 +54,7 @@ public class Baseball_Game_Using_Stack
             }
             else
             {
-                try
-                {
-                    push(Integer.parseInt(operation));
-                }
-                catch (NumberFormatException exception)
-                {
-                    System.out.println("Invalid input. Enter a score, +, D, C, or exit.");
-                }
+                push(Integer.parseInt(operation));
             }
         }
 
