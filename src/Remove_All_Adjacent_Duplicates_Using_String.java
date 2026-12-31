@@ -9,7 +9,7 @@ public class Remove_All_Adjacent_Duplicates_Using_String
         while (true)
         {
             System.out.print("Enter a string (type exit to quit): ");
-            if (!sc.hasNextLine()) break; 
+            if (!sc.hasNextLine()) break;
 
             String input = sc.nextLine();
             if (input.equalsIgnoreCase("exit"))
