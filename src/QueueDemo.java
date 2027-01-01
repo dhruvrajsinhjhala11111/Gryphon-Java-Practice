@@ -4,7 +4,7 @@ public class QueueDemo
 {
     public static void main(String[] args)
     {
-        Scanner scanner = new Scanner(System.in);
+        Scanner sc = new Scanner(System.in);
 
         while (true)
         {
@@ -19,20 +19,20 @@ public class QueueDemo
                 System.out.println("4. Display queue");
                 System.out.println("5. Exit");
 
-                Integer choice = readInteger(scanner, "Enter your choice: ");
+                Integer choice = readInteger(sc, "Enter your choice: ");
                 if (choice == null)
                 {
-                    scanner.close();
+                    sc.close();
                     return;
                 }
 
                 switch (choice)
                 {
                     case 1:
-                        Integer value = readInteger(scanner, "Enter a value to enqueue: ");
+                        Integer value = readInteger(sc, "Enter a value to enqueue: ");
                         if (value == null)
                         {
-                            scanner.close();
+                            sc.close();
                             return;
                         }
                         queue.offer(value);
@@ -71,14 +71,14 @@ public class QueueDemo
                 }
             }
 
-            Boolean restart = readYesNo(scanner, "Restart the program? (y/n): ");
+            Boolean restart = readYesNo(sc, "Restart the program? (y/n): ");
             if (restart == null || !restart)
             {
                 break;
             }
         }
 
-        scanner.close();
+        sc.close();
     }
 
     private static Boolean readYesNo(Scanner scanner, String prompt)
