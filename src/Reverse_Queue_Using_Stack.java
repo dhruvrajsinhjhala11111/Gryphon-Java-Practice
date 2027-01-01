@@ -7,24 +7,41 @@ public class Reverse_Queue_Using_Stack
         Scanner sc = new Scanner(System.in);
         Queue<Integer> queue = new ArrayDeque<>();
 
-        System.out.print("Enter the number of queue elements: ");
-        int size = sc.nextInt();
-        if (size < 0)
+        while (true)
         {
-            System.out.println("Size cannot be negative.");
-            sc.close();
-            return;
-        }
+            System.out.println("\n1. Add element  2. Reverse queue  3. Display queue  4. Exit");
+            System.out.print("Enter your choice: ");
 
-        for (int i = 0; i < size; i++)
-        {
-            System.out.print("Enter element " + (i + 1) + ": ");
-            queue.offer(sc.nextInt());
-        }
+            if (!sc.hasNextInt())
+            {
+                break;
+            }
 
-        System.out.println("Original queue (front to rear): " + queue);
-        reverseQueue(queue);
-        System.out.println("Reversed queue (front to rear): " + queue);
+            switch (sc.nextInt())
+            {
+                case 1:
+                    System.out.print("Enter value: ");
+                    if (!sc.hasNextInt())
+                    {
+                        sc.close();
+                        return;
+                    }
+                    queue.offer(sc.nextInt());
+                    break;
+                case 2:
+                    reverseQueue(queue);
+                    System.out.println("Queue reversed.");
+                    break;
+                case 3:
+                    System.out.println("Queue (front to rear): " + queue);
+                    break;
+                case 4:
+                    sc.close();
+                    return;
+                default:
+                    System.out.println("Invalid choice.");
+            }
+        }
 
         sc.close();
     }
