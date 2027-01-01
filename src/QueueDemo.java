@@ -2,7 +2,7 @@ import java.util.*;
 
 public class QueueDemo
 {
-    public static void main(String[] args)
+    public static void main(String[] args) throws NumberFormatException
     {
         Scanner sc = new Scanner(System.in);
 
@@ -104,7 +104,7 @@ public class QueueDemo
         }
     }
 
-    private static Integer readInteger(Scanner scanner, String prompt)
+    private static Integer readInteger(Scanner scanner, String prompt) throws NumberFormatException
     {
         while (true)
         {
@@ -115,14 +115,7 @@ public class QueueDemo
             }
 
             String input = scanner.nextLine().trim();
-            try
-            {
-                return Integer.valueOf(input);
-            }
-            catch (NumberFormatException exception)
-            {
-                System.out.println("Please enter a valid integer.");
-            }
+            return Integer.valueOf(input);
         }
     }
 }
