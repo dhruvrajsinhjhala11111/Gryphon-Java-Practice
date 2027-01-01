@@ -1,4 +1,7 @@
-package PACKAGE_NAME;
+public class Circular_Queue_Demo
+{
+    public static void main(String[] args)
+    {
 
-public class Circular_Queue_Demo {
+    }
 }

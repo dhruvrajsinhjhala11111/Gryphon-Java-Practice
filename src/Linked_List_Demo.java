@@ -1,4 +1,7 @@
-package PACKAGE_NAME;
+public class Linked_List_Demo
+{
+    public static void main(String[] args)
+    {
 
-public class Linked_List_Demo {
+    }
 }
