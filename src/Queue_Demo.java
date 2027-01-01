@@ -1,6 +1,6 @@
 import java.util.*;
 
-public class QueueDemo
+public class Queue_Demo
 {
     public static void main(String[] args) throws NumberFormatException
     {
