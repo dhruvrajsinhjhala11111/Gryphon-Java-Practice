@@ -1,4 +1,4 @@
-import java.util.Scanner;
+import java.util.*;
 
 public class Linked_List_Demo
 {
